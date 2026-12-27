@@ -1,0 +1,16 @@
+{
+  "name": "watercolor-walk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}
