@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+out/
+out.zip
+.direnv/
+node_modules/
+dist/
+/images/
+/.envrc
