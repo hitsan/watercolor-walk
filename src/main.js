@@ -13,7 +13,7 @@ import { createTown } from "./world/town.js";
 import { createSolids, move } from "./world/walker.js";
 
 const STORAGE_KEY = "watercolor-walk:walked", FOV_KEY = "watercolor-walk:fov";
-const EYE = 1.62, WALK = 3, RUN = 7, ARRIVE = 8;
+const EYE = 1.62, WALK = 4.5, RUN = 10, ARRIVE = 8;
 const $ = (selector) => document.querySelector(selector);
 const spotOf = (id) => SPOTS.find((spot) => spot.id === id);
 const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -52,7 +52,7 @@ function start() {
   });
 
   let visited = parseVisited(storage.load(STORAGE_KEY));
-  let at, height, yaw, pitch, hour, speed, stride = 0, flight, here;
+  let at, height, yaw, pitch, hour, speed, walked = false, flight, here;
   const map = createMap($("#map"), town.houses, fly);
 
   function stand(x, z, toward, up) {
@@ -109,8 +109,7 @@ function start() {
     speed.side += ((input.side / size) * top - speed.side) * ease;
     const before = at, s = Math.sin(yaw), c = Math.cos(yaw);
     at = move(at, (-s * speed.forward + c * speed.side) * dt, (-c * speed.forward - s * speed.side) * dt, solids);
-    const gone = Math.hypot(at.x - before.x, at.z - before.z);
-    stride += gone;
+    if (at.x !== before.x || at.z !== before.z) walked = true;
     height += (ground(at.x, at.z) - height) * Math.min(1, dt * 12);
 
     const spot = SPOTS.find(({ position: [x, z] }) => Math.hypot(at.x - x, at.z - z) < ARRIVE);
@@ -122,8 +121,7 @@ function start() {
     hour += (timeAt(at.x, at.z) - hour) * Math.min(1, dt * 1.2);
     applyLight(hour, at, height, yaw);
     shared.uTime.value += still.matches ? 0 : dt;
-    const bob = still.matches ? 0 : Math.sin(stride * 4.2) * 0.022;
-    camera.position.set(at.x, height + EYE + bob, at.z);
+    camera.position.set(at.x, height + EYE, at.z);
     camera.rotation.set(pitch, yaw, 0);
     // 空と海の端が見えないように、歩く人を中心に置く
     sky.position.copy(camera.position);
@@ -135,7 +133,7 @@ function start() {
     });
     map.track(at.x, at.z, yaw);
     hintAge += dt;
-    if (stride && hintAge > HINT_TIME && !$("#hint").hidden) showHint("");
+    if (walked && hintAge > HINT_TIME && !$("#hint").hidden) showHint("");
     finish.render(scene);
   }
 
