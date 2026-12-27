@@ -25,7 +25,7 @@
 
 ## 現状と残り
 
-灯台から入り江の浜まで歩ける。残りは公開で、公開先は未決。
+灯台から入り江の浜まで歩ける。公開先はGitHub Pages（https://hitsan.github.io/watercolor-walk/ ）。`main`へpushすると`.github/workflows/deploy.yml`がテストとビルドをして公開する。
 
 ## コードの分担
 
